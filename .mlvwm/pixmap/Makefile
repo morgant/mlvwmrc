@@ -43,6 +43,7 @@ build: build-init \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/godot.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/iridium.xpm \
+	$(BUILD_DIR)/$(PIXMAP_DIR)/keepassxc.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/kid3.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/lagrange.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm \
@@ -73,6 +74,7 @@ clean-pixmap: clean-mini-icons
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/godot.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/iridium.xpm
+	rm $(BUILD_DIR)/$(PIXMAP_DIR)/keepassxc.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/kid3.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/lagrange.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm
@@ -232,6 +234,18 @@ $(TEMP_PIXMAP)/iridium-favicon.ico:
 $(BUILD_DIR)/$(PIXMAP_DIR)/iridium.xpm: $(TEMP_PIXMAP)/iridium-favicon.ico
 	convert $(TEMP_PIXMAP)/iridium-favicon.ico[2] \
 		$(BUILD_DIR)/$(PIXMAP_DIR)/iridium.xpm
+
+#
+# KeePassXC (Password Manager)
+#
+$(TEMP_PIXMAP)/keepassxc.png:
+	curl -# -L https://raw.githubusercontent.com/keepassxreboot/keepassxc/develop/share/icons/application/256x256/apps/keepassxc.png \
+		-o "$(TEMP_PIXMAP)/keepassxc.png"
+
+$(BUILD_DIR)/$(PIXMAP_DIR)/keepassxc.xpm: $(TEMP_PIXMAP)/keepassxc.png
+	convert $(TEMP_PIXMAP)/keepassxc.png \
+		-resize 16x16\> \
+		$(BUILD_DIR)/$(PIXMAP_DIR)/keepassxc.xpm
 
 #
 # Kid3 (Multimedia Tagger)

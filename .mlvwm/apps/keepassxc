@@ -1,0 +1,139 @@
+Menu KeePassXC-Database-RecentDatabases
+"..." NonSelect, Gray
+"" NonSelect
+"Clear History" NonSelect, Gray
+END
+
+Menu KeePassXC-Database-Export
+"CSV File..." NonSelect, Gray
+"HTML File..." NonSelect, Gray
+"XML File..." NonSelect, Gray
+END
+
+Menu KeePassXC-Database, Label "Database", Left
+"New Database..." Action SendMessage SC+N
+"Open Database..." Action SendMessage C+O
+"Recent Databases" SubMenu KeePassXC-Database-RecentDatabases
+"Save Database" Action SendMessage C+S
+"Save Database As..." Action SendMessage SC+S
+"Save Database Backup" NonSelect, Gray
+"Close Database" Action SendMessage C+W
+"" NonSelect
+"Lock Database" Action SendMessage C+L
+"Lock All Databases" Action SendMessage SC+L
+"" NonSelect
+"Database Settings..." Action SendMessage SC+,
+"Database Security..." NonSelect, Gray
+"Database Reports..." Action SendMessage SC+R
+"" NonSelect
+"Merge from Database..."
+"Import..."
+"Export" SubMenu KeePassXC-Database-Export
+"" NonSelect
+"Quit" Action SendMessage C+Q
+END
+
+Menu KeePassXC-Entries-CopyAttribute
+"Title" Action SendMessage C+I
+"Notes" NonSelect, Gray
+"" NonSelect
+"..." NonSelect, Gray
+END
+
+Menu KeePassXC-Entries-TOTP
+"Copy TOTP" Action SendMessage C+T
+"Copy Password and TOTP" Action SendMessage C+Y
+"Show TOTP" Action SendMessage SC+T
+"Show QR Code" NonSelect, Gray
+"Set up TOTP..." NonSelect, Gray
+END
+
+Menu KeePassXC-Entries-Tags
+"..." NonSelect, Gray
+END
+
+Menu KeePassXC-Entries-PerformAutoType
+"{USERNAME} {TAB} {PASSWORD} {ENTER}" Action SendMessage SC+V
+"" NonSelect
+"..." NonSelect, Gray
+END
+
+Menu KeePassXC-Entries, Label "Entries"
+"New Entry..." Action SendMessage C+N
+"Edit Entry..." Action SendMessage C+E
+"Expire Entry" NonSelect, Gray
+"Clone Entry..." Action SendMessage C+K
+"Delete Entry" Action SendMessage N+Del
+"" NonSelect
+"Copy Username" Action SendMessage C+B
+"Copy Password" Action SendMessage C+C
+"Copy URL" Action SendMessage C+U
+"Copy Attribute" SubMenu KeePassXC-Entries-CopyAttribute
+"TOTP" SubMenu KeePassXC-Entries-TOTP
+"Tags" SubMenu KeePassXC-Entries-Tags
+"" NonSelect
+"Perform Auto-Type" SubMenu KeePassXC-Entries-PerformAutoType
+"" NonSelect
+"Remove Passkey from Entry" NonSelect, Gray
+"" NonSelect
+"Open URL" Action SendMessage SC+U
+END
+
+Menu KeePassXC-Groups, Label "Groups"
+"New Group..." NonSelect, Gray
+"Edit Group..." NonSelect, Gray
+"Clone Group..." NonSelect, Gray
+"Delete Group..." NonSelect, Gray
+END
+
+Menu KeePassXC-Tools, Label "Tools"
+"Password Generator" NonSelect, Gray
+"Settings..." Action SendMessage C+,
+END
+
+Menu KeePassXC-View-Theme
+"Automatic" NonSelect, Gray
+"Light" NonSelect, Gray
+"Dark" NonSelect, Gray
+"Classic (Platform-native)" NonSelect, Gray
+END
+
+Menu KeePassXC-View, Label "View"
+"Theme" SubMenu KeePassXC-View-Theme
+"Compact Mode" NonSelect, Gray
+"Always on Top" Action SendMessage SC+A
+"" NonSelect
+"Toggle Preview Panel" NonSelect, Gray
+"Toggle Group Panel" NonSelect, Gray
+"" NonSelect
+"Toggle Menubar" NonSelect, Gray
+"Toggle Toolbar" NonSelect, Gray
+"" NonSelect
+"Toggle Usernames" Action SendMessage SC+B
+"Toggle Passwords" Action SendMessage SC+C
+END
+
+Menu KeePassXC-Help, Label "Help"
+"Getting Started" NonSelect, Gray
+"User Guide" NonSelect, Gray
+"Keyboard Shortcuts" Action SendMessage C+/
+"Online Help" NonSelect, Gray
+"" NonSelect
+"Donate" NonSelect, Gray
+"Report a Bug" NonSelect, Gray
+"About" NonSelect, Gray
+END
+
+MenuBar KeePassXC
+KeePassXC-Database
+KeePassXC-Entries
+KeePassXC-Groups
+KeePassXC-Tools
+KeePassXC-View
+KeePassXC-Help
+END
+
+Style
+"keepassxc" NoSBarH, NoSBarV
+"keepassxc" MiniIcon keepassxc.xpm, MenuBar KeePassXC
+END
