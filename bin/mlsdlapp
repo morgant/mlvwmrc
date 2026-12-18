@@ -3,7 +3,7 @@
 # mlsdlapp - launch SDL app and force custom window class for MLVWM
 
 # global variables
-export DISPLAY="${DISPLAY=-:0}"
+export DISPLAY="${DISPLAY:-:0}"
 _self="$(basename "$0")"
 max_pid_search_depth=10
 verbose=false
@@ -69,12 +69,12 @@ $verbose && printf "Monitoring SDL application windows...\n"
       # it doesn't support searching only by PID
       #
       # See <https://unix.stackexchange.com/a/733188>
-      if xdotool search \
+      xdotool search \
         --all \
         --pid "$sdl_child_pid" \
-        --name '.*' \
+        --classname "SDL_App" \
         set_window --classname "$class"
-      then
+      if [ "$?" -eq 0 ] ; then
         $verbose && printf "Set classname '%s'\n" "$class"
       else
         $verbose && printf "n/a\n"
