@@ -1,0 +1,19 @@
+Menu Mednafen-File, Label "File", Left
+"Load State" Action SendMessage N+F5
+"Save State" Action SendMessage N+F7
+"" NonSelect
+"Soft Reset" Action SendMessage N+F10
+"Hard Reset" Action SendMessage N+F11
+"" NonSelect
+"Quit" Action SendMessage N+F12
+END
+
+MenuBar Mednafen
+Mednafen-File
+Default-Edit
+END
+
+Style
+"Mednafen" NoSBarH, NoSBarV
+"Mednafen" MiniIcon mednafen.xpm, MenuBar Mednafen
+END

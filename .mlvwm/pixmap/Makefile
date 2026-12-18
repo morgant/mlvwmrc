@@ -49,6 +49,7 @@ build: build-init \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/links.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/lmms.xpm \
+	$(BUILD_DIR)/$(PIXMAP_DIR)/mednafen.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/mpv.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/netsurf.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/qemu.xpm \
@@ -80,6 +81,7 @@ clean-pixmap: clean-mini-icons
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/links.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/lmms.xpm
+	rm $(BUILD_DIR)/$(PIXMAP_DIR)/mednafen.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/mpv.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/netsurf.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/qemu.xpm
@@ -309,6 +311,18 @@ $(TEMP_PIXMAP)/lmms.ico:
 $(BUILD_DIR)/$(PIXMAP_DIR)/lmms.xpm: $(TEMP_PIXMAP)/lmms.ico
 	convert $(TEMP_PIXMAP)/lmms.ico[1] \
 		$(BUILD_DIR)/$(PIXMAP_DIR)/lmms.xpm
+
+#
+# Mednafen (Emulator)
+#
+$(TEMP_PIXMAP)/mednafen.png:
+	curl -# -L "https://avatars.githubusercontent.com/u/21272278?v=4" \
+		-o $(TEMP_PIXMAP)/mednafen.png
+
+$(BUILD_DIR)/$(PIXMAP_DIR)/mednafen.xpm: $(TEMP_PIXMAP)/mednafen.png
+	convert $(TEMP_PIXMAP)/mednafen.png \
+		-resize 16x16\> \
+		$(BUILD_DIR)/$(PIXMAP_DIR)/mednafen.xpm
 
 #
 # MPV (Media Player)

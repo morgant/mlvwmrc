@@ -320,6 +320,7 @@ Configurations for the following X11 applications are included:
 * [Leafpad](https://github.com/tarot231/leafpad)
 * [Links](http://links.twibright.com/)
 * [LMMS](https://lmms.io/)
+* [Mednafen](https://mednafen.github.io/) (requires `mlsdlapp` wrapper)
 * [Meld](http://meldmerge.org/)
 * [mpv](https://mpv.io/)
 * [NetSurf](https://www.netsurf-browser.org/)
