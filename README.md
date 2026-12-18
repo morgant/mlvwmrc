@@ -50,7 +50,7 @@ Post-installation, you will need the following to fully utilize the
 configuration files and utilities:
 
 * `mlvwm` (obviously!)
-* `xdotool` (for `mlvwm-restart`)
+* `xdotool` (for `mlsdlapp` & `mlvwm-restart`)
 * `gxmessage`
 * [`maim`](https://github.com/naelstrof/maim) & [`slop`](https://github.com/naelstrof/slop) (for `mlvwm-screenshot`)
 
@@ -196,6 +196,20 @@ gtk-primary-button-warps-slider = false
 
 ### SDL
 
+#### Launch SDL Applications with `mlsdlapp`
+
+Since SDL sets with X window class for **all SDL applications** to `SDL_App`,
+it can be difficult to create application styles with apply consistently. For
+this reason, we provide a `bin/mlsdlapp` launcher script which will apply a
+custom X window class name to all windows created by the instance.
+
+Some SDL applications are required to be launced via `mlsdlapp` using a
+specific class name parameter. For example, ScummVM:
+
+```
+mlsdlapp ScummVM scummvm
+```
+
 #### Don't Use Full Screen Mode in SDL Applications
 
 Full screen windows, especially those for SDL applications (primarily games,
@@ -314,7 +328,7 @@ Configurations for the following X11 applications are included:
 * [QEMU](https://www.qemu.org/)
 * [RetroArch](https://www.retroarch.com/)
 * [Remmina](https://remmina.org/)
-* [ScummVM](https://www.scummvm.org/)
+* [ScummVM](https://www.scummvm.org/) (requires `mlsdlapp` wrapper)
 * [Simsu](https://gottcode.org/simsu/)
 * [SMPlayer](https://www.smplayer.info/)
 * [SolveSpace](https://solvespace.com/)
@@ -389,6 +403,22 @@ a fixed-size system tray._
 A few `mlvwm`-specific scripts are included and installed in `~/bin/`. You
 should ensure that this directory is in your user's `PATH` environment
 variable.
+
+### mlsdlapp
+
+`mlsdlapp` is a wrapper script for launching SDL applications, applying custom
+X window class properties to all windows created by the SDL application to
+ensure propper styles can be applied.
+
+For example, one can launch ScummVM as follows and the appropriate application
+styles (including ScummVM icon) will be applied:
+
+```
+mlsdlapp ScummVM scummvm
+```
+
+The windows will retain appropriate styling and icons both for the main window
+and any individual game launched (e.g. Myst.)
 
 ### mlvwm-message
 
@@ -542,6 +572,7 @@ The current structure is:
       xclock
       …
   bin/
+    mlsdlapp
     mlvwm-alert
     mlvwm-confirm
     mlvwm-message

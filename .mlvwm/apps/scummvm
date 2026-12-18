@@ -27,6 +27,6 @@ ScummVM-Audio
 END
 
 Style
-"ScummVM*" NoSBarH, NoSBarV
-"ScummVM*" MiniIcon scummvm.xpm, MenuBar ScummVM
+"ScummVM" NoSBarH, NoSBarV
+"ScummVM" MiniIcon scummvm.xpm, MenuBar ScummVM
 END
