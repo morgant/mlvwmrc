@@ -1,0 +1,87 @@
+#!/bin/sh
+
+# mlsdlapp - launch SDL app and force custom window class for MLVWM
+
+# global variables
+export DISPLAY="${DISPLAY=-:0}"
+_self="$(basename "$0")"
+max_pid_search_depth=10
+verbose=false
+
+# traps
+trap "pkill -P $$" TERM INT
+
+# recursively find all descendants of a single PID
+pid_descendants() {
+  _pid="$1"
+  _search_depth="${2:-0}"
+
+  [ -z "$1" ] && return
+  printf "%i\n" "$_pid"
+
+  [ "$_search_depth" -gt "$max_pid_search_depth" ] && return
+
+  pgrep -P "$_pid" | while IFS= read -r _child_pid ; do
+    [ -z "$_child_pid" ] && continue
+    # printf "%i" "$_child_pid"
+    pid_descendants "$_child_pid" "$((_search_depth + 1))"
+  done
+}
+
+# parse arguments:
+#
+# 1. custom window classname
+# 2+ command to launch SDL application
+[ $# -lt 2 ] \
+  && printf "%s: incorrect number of arguments! Exiting.\n" \
+    "$_self" >&2 \
+  && exit 2
+class="$1"
+shift
+
+$verbose && printf "%s PID: %i\n" "$_self" "$$"
+
+# launch the SDL application in the background, capturing the PID
+$verbose && printf "Launching SDL application '%s'...\n" "$@"
+"$@" &
+sdl_pid=$!
+
+$verbose && printf "SDL application PID: %i\n" "$sdl_pid"
+
+# continuously monitor the SDL application processes and update window classes
+# using xdotool(1)
+$verbose && printf "Monitoring SDL application windows...\n"
+[ -n "$sdl_pid" ] && while true; do
+  # exit if the SDL application is no longer running
+  if ! ps -p $sdl_pid >/dev/null 2>&1 ; then
+    $verbose && printf "SDL application is no longer running.\n"
+    break
+  fi
+
+  # look for X windows associated with any of the SDL application's
+  # processes
+  pid_descendants "$sdl_pid" | while read -r sdl_child_pid ; do
+    if [ -n "$sdl_child_pid" ] ; then
+      $verbose \
+        && printf "Finding X windows for SDL application PID '%i'... " \
+          "$sdl_child_pid"
+      # NOTE: we have to include an xdotool(1) a name matcher as it appears
+      # it doesn't support searching only by PID
+      #
+      # See <https://unix.stackexchange.com/a/733188>
+      if xdotool search \
+        --all \
+        --pid "$sdl_child_pid" \
+        --name '.*' \
+        set_window --classname "$class"
+      then
+        $verbose && printf "Set classname '%s'\n" "$class"
+      else
+        $verbose && printf "n/a\n"
+      fi
+    fi
+  done
+
+  # 
+  sleep 1
+done
