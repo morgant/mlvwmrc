@@ -204,11 +204,11 @@ this reason, we provide a `bin/mlsdlapp` launcher script which will apply a
 custom X window class name to all windows created by the instance.
 
 Some SDL applications are required to be launced via `mlsdlapp` using a
-specific class name parameter. For example, ScummVM:
+specific class name parameter. For example:
 
-```
-mlsdlapp ScummVM scummvm
-```
+* Lagrange: `mlsdlapp Lagrange lagrange [...]`
+* Mednafen: `mlsdlapp Mednafen mednafen [...]`
+* ScummVM: `mlsdlapp ScummVM scummvm [...]`
 
 #### Don't Use Full Screen Mode in SDL Applications
 
