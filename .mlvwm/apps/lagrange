@@ -130,6 +130,6 @@ Lagrange-Help
 END
 
 Style
-"*Lagrange" NoSBarH, NoSBarV
-"*Lagrange" MiniIcon lagrange.xpm, MenuBar Lagrange
+"Lagrange" NoSBarH, NoSBarV
+"Lagrange" MiniIcon lagrange.xpm, MenuBar Lagrange
 END

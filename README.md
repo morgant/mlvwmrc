@@ -316,7 +316,7 @@ Configurations for the following X11 applications are included:
 * [KeePassXC](https://keepassxc.org/)
 * [Kid3](https://kid3.kde.org/)
 * [Krita](https://krita.org/)
-* [Lagrange](https://gmi.skyjake.fi/lagrange/)
+* [Lagrange](https://gmi.skyjake.fi/lagrange/) (requires `mlsdlapp` wrapper)
 * [Leafpad](https://github.com/tarot231/leafpad)
 * [Links](http://links.twibright.com/)
 * [LMMS](https://lmms.io/)
