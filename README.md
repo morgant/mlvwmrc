@@ -50,7 +50,7 @@ Post-installation, you will need the following to fully utilize the
 configuration files and utilities:
 
 * `mlvwm` (obviously!)
-* `xdotool` (for `mlsdlapp` & `mlvwm-restart`)
+* `xdotool` (for `mlsdlapp` and `mlvwm-restart`)
 * `gxmessage`
 * [`maim`](https://github.com/naelstrof/maim) & [`slop`](https://github.com/naelstrof/slop) (for `mlvwm-screenshot`)
 
@@ -198,18 +198,22 @@ gtk-primary-button-warps-slider = false
 
 #### Launch SDL Applications with `mlsdlapp`
 
-Since SDL sets with X window class for **all SDL applications** to `SDL_App`,
-it can be difficult to create application styles with apply consistently. For
-this reason, we provide a `bin/mlsdlapp` launcher script which will apply a
-custom X window class name to all windows created by the instance.
+Since SDL sets the X window class for **all SDL applications** to `SDL_App`,
+it can be difficult to create application styles which apply consistently to
+different applications which were developed using SDL. For this reason, an
+`mlsdlapp` script is provided which will launch a given SDL application,
+applying a custom X window class name to all windows created by that
+application instance.
 
-Some SDL applications are required to be launced via `mlsdlapp` using a
-specific class name parameter. For example:
+Some SDL applications must be launced via `mlsdlapp` using a specific class
+name parameter for the correct application styles to be applied. The specific
+X window class name can be determined by reviewing the application's styles
+configuration file in `.mlvwm/apps/`, for example:
 
 * Lagrange: `mlsdlapp Lagrange lagrange [...]`
 * Mednafen: `mlsdlapp Mednafen mednafen [...]`
 * ScummVM: `mlsdlapp ScummVM scummvm [...]`
-
+f
 #### Don't Use Full Screen Mode in SDL Applications
 
 Full screen windows, especially those for SDL applications (primarily games,
@@ -407,19 +411,33 @@ variable.
 
 ### mlsdlapp
 
-`mlsdlapp` is a wrapper script for launching SDL applications, applying custom
-X window class properties to all windows created by the SDL application to
-ensure propper styles can be applied.
+`mlsdlapp` is a wrapper script for launching an SDL application, applying
+a custom X window class name property to all windows created by the
+application's instance. This works around a limitation in the SDL
+implementation, ensuring propper styles can be applied to individual SDL
+applications instead of applying generic styles to all SDL applications.
 
-For example, one can launch ScummVM as follows and the appropriate application
-styles (including ScummVM icon) will be applied:
+`mlsdlapp` must be executed with a minimum of two parameters:
+
+1. The custom window class name to apply to child X windows of the
+    application instance
+2. The command and any options/parameters to launch the SDL application
+
+For example, one can launch the ScummVM classic adventure game engine
+as follows and the appropriate application styles will be applied (in this
+case, as defined in `.mlvwm/apps/scummvm`):
 
 ```
 mlsdlapp ScummVM scummvm
 ```
 
-The windows will retain appropriate styling and icons both for the main window
-and any individual game launched (e.g. Myst.)
+ScummVM is a prime example because the main window provides a UI for selecting
+and launching individual games. Upon launching a game (e.g. "Myst" or "Indiana
+Jones and the Fate of Atlantis"), the main window is closed and a new window
+is created with the title set to that of the now-running game. Since
+`mlsdlapp` continuously watches for new child windows and sets the X window
+class name on all SDL windows created by ScummVM, even the new game window
+will retain the correct ScummVM icon, menus, and other styling.
 
 ### mlvwm-message
 
