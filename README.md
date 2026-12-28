@@ -117,7 +117,7 @@ it's convenient to apply them globally. There are two files:
 * `.mlvwm/Xresources/xmenu-platinum` for Mac OS 8/9 (a.k.a. 'Platinum') style
     menus
 
-You will need to uncomment the appropiate `#include` line in your
+You will need to uncomment the appropiate `#import` line in your
 `~/.mlvwm/.Xdefaults` file for the MLVWM theme you're using.
 
 ### Disable High DPI
