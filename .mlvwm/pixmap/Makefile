@@ -39,6 +39,7 @@ build: build-init \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/cool-retro-term.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/firefox.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/geeqie.xpm \
+	$(BUILD_DIR)/$(PIXMAP_DIR)/gimp.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/gkrellm.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/godot.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm \
@@ -72,6 +73,7 @@ clean-pixmap: clean-mini-icons
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/cool-retro-term.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/firefox.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/geeqie.xpm
+	rm $(BUILD_DIR)/$(PIXMAP_DIR)/gimp.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/gkrellm.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/godot.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm
@@ -193,6 +195,18 @@ $(BUILD_DIR)/$(PIXMAP_DIR)/geeqie.xpm: $(TEMP_PIXMAP)/geeqie.svg
 		$(TEMP_PIXMAP)/geeqie.svg \
 		-resize 16x16\> \
 		$(BUILD_DIR)/$(PIXMAP_DIR)/geeqie.xpm
+
+#
+# GIMP (Image Editor)
+#
+$(TEMP_PIXMAP)/gimp.png:
+	curl -# -L https://www.gimp.org/images/wilber32.png \
+		-o $(TEMP_PIXMAP)/gimp.png
+
+$(BUILD_DIR)/$(PIXMAP_DIR)/gimp.xpm: $(TEMP_PIXMAP)/gimp.png
+	convert $(TEMP_PIXMAP)/gimp.png \
+		-resize 16x16\> \
+		$(BUILD_DIR)/$(PIXMAP_DIR)/gimp.xpm
 
 #
 # GKrellM (Utility)

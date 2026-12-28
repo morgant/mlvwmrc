@@ -1,0 +1,16 @@
+###############################################################################
+# NOTE: This is only a placeholder!
+###############################################################################
+
+Menu GIMP-File, Label "File", Left
+"Quit" Action SendMessage C+Q
+END
+
+MenuBar GIMP
+GIMP-File
+END
+
+Style
+"gimp" NoSBarH, NoSBarV
+"gimp" MiniIcon gimp.xpm, MenuBar GIMP
+END
