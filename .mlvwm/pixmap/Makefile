@@ -43,6 +43,7 @@ build: build-init \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/gkrellm.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/godot.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm \
+	$(BUILD_DIR)/$(PIXMAP_DIR)/inkscape.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/iridium.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/keepassxc.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/kid3.xpm \
@@ -77,6 +78,7 @@ clean-pixmap: clean-mini-icons
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/gkrellm.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/godot.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm
+	rm $(BUILD_DIR)/$(PIXMAP_DIR)/inkscape.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/iridium.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/keepassxc.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/kid3.xpm
@@ -241,6 +243,17 @@ $(TEMP_PIXMAP)/homebank.png:
 $(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm: $(TEMP_PIXMAP)/homebank.png
 	convert $(TEMP_PIXMAP)/homebank.png \
 		$(BUILD_DIR)/$(PIXMAP_DIR)/homebank.xpm
+
+#
+# Inkscape (Graphic Editor)
+#
+$(TEMP_PIXMAP)/inkscape.ico:
+	curl -# -L https://inkscape.org/favicon.ico \
+		-o $(TEMP_PIXMAP)/inkscape.ico
+
+$(BUILD_DIR)/$(PIXMAP_DIR)/inkscape.xpm: $(TEMP_PIXMAP)/inkscape.ico
+	convert $(TEMP_PIXMAP)/inkscape.ico[0] \
+		$(BUILD_DIR)/$(PIXMAP_DIR)/inkscape.xpm
 
 #
 # Iridium (Browser)

@@ -1,0 +1,16 @@
+###############################################################################
+# NOTE: This is only a placeholder!
+###############################################################################
+
+Menu Inkscape-File, Label "File", Left
+"Quit" Action SendMessage C+Q
+END
+
+MenuBar Inkscape
+Inkscape-File
+END
+
+Style
+"Inkscape" NoSBarH, NoSBarV
+"Inkscape" MiniIcon inkscape.xpm, MenuBar Inkscape
+END
