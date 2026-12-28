@@ -1,0 +1,12 @@
+! Mac System 6/7 menus (XMenu <=4.6.1)
+xmenu.font:           Helvetica,DejaVu Sans,Noto Sans CJK JP
+xmenu.height:         20
+xmenu.background:     #FFFFFF
+xmenu.foreground:     #000000
+xmenu.selbackground:  #000000
+xmenu.selforeground:  #FFFFFF
+xmenu.border:         #000000
+xmenu.borderWidth:    1
+xmenu.gap:            4
+xmenu.separator:      #000000
+xmenu.separatorWidth: 16

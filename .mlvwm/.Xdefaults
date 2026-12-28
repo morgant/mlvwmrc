@@ -3,3 +3,9 @@
 
 ! 1995 Apple Watch color scheme for Xclock (analog)
 #import "Xresources/xclock"
+
+! XMenu menu styles (default Mac OS 6/7 theme)
+#import "Xresources/xmenu-mono"
+
+! XMenu menu styles (default Mac OS 6/7 theme)
+!#import "Xresources/xmenu-platinum"

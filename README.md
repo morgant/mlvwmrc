@@ -82,7 +82,8 @@ environment and easily troubleshoot or kill it if something goes wrong.
 
 Some X resources are included for specific applications. For example, there
 are analog `oclock` & `xclock` resources inspired by the 1995 Apple
-wristwatch face.
+wristwatch face, plus [XMenu](https://github.com/phillbush/xmenu) resources
+for System 6/7 or Mac OS 8/9 (a.k.a. 'Platinum') menus.
 
 You can test them until your next logout/login cycle by running:
 
@@ -105,6 +106,19 @@ add the following before `mlvwm` is launched:
 ```
 xrdb -merge $HOME/.Xdefaults
 ```
+
+#### XMenu
+
+As mentioned, there are [XMenu](https://github.com/phillbush/xmenu) resources
+for menu styles. A few related projects use XMenu for Menu Extras and such, so
+it's convenient to apply them globally. There are two files:
+
+* `.mlvwm/Xresources/xmenu-mono` for System 6/7 style menus
+* `.mlvwm/Xresources/xmenu-platinum` for Mac OS 8/9 (a.k.a. 'Platinum') style
+    menus
+
+You will need to uncomment the appropiate `#include` line in your
+`~/.mlvwm/.Xdefaults` file for the MLVWM theme you're using.
 
 ### Disable High DPI
 
