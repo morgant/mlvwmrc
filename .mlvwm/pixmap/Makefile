@@ -47,6 +47,7 @@ build: build-init \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/kid3.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/lagrange.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm \
+	$(BUILD_DIR)/$(PIXMAP_DIR)/libreoffice.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/links.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/lmms.xpm \
 	$(BUILD_DIR)/$(PIXMAP_DIR)/mednafen.xpm \
@@ -79,6 +80,7 @@ clean-pixmap: clean-mini-icons
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/kid3.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/lagrange.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm
+	rm $(BUILD_DIR)/$(PIXMAP_DIR)/libreoffice.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/links.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/lmms.xpm
 	rm $(BUILD_DIR)/$(PIXMAP_DIR)/mednafen.xpm
@@ -286,6 +288,17 @@ $(TEMP_PIXMAP)/leafpad.png:
 $(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm: $(TEMP_PIXMAP)/leafpad.png
 	convert $(TEMP_PIXMAP)/leafpad.png \
 		$(BUILD_DIR)/$(PIXMAP_DIR)/leafpad.xpm
+
+#
+# LibreOffice (Document Editor)
+#
+$(TEMP_PIXMAP)/libreoffice.ico:
+	curl -# -L https://www.libreoffice.org/favicon.ico \
+		-o $(TEMP_PIXMAP)/libreoffice.ico
+
+$(BUILD_DIR)/$(PIXMAP_DIR)/libreoffice.xpm: $(TEMP_PIXMAP)/libreoffice.ico
+	convert $(TEMP_PIXMAP)/libreoffice.ico[0] \
+		$(BUILD_DIR)/$(PIXMAP_DIR)/libreoffice.xpm
 
 #
 # Links (Browser)

@@ -1,0 +1,16 @@
+###############################################################################
+# NOTE: This is only a placeholder!
+###############################################################################
+
+Menu LibreOffice-File, Label "File", Left
+"Quit" Action SendMessage C+Q
+END
+
+MenuBar LibreOffice
+LibreOffice-File
+END
+
+Style
+"libreoffice" NoSBarH, NoSBarV
+"libreoffice" MiniIcon libreoffice.xpm, MenuBar LibreOffice
+END
