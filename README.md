@@ -672,7 +672,7 @@ Includes a `Read` command for each application-specific file in the `apps`
 directory. This is primarily to limit the complexity of the main `.mlvwmrc`
 file.
 
-### CONTRIBUTING
+## CONTRIBUTING
 
 I very much welcome requests, feedback, and improvements. Please see
 [CONTRIBUTING](CONTRIBUTING.md) for details as to how to contribute, as well
